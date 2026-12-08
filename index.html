@@ -181,6 +181,48 @@ footer .disc{margin-top:30px;border-top:1px solid rgba(255,255,255,.12);padding-
  .bar .w{background:#25D366;color:#08301B}
  .bar .c{background:var(--pri);color:#fff}
 }
+
+/* motion + focus */
+[data-rv]{opacity:0;transform:translateY(16px);transition:opacity .6s cubic-bezier(.22,.7,.28,1),transform .6s cubic-bezier(.22,.7,.28,1)}
+[data-rv].in{opacity:1;transform:none}
+.gal figure{transition:transform .28s ease,box-shadow .28s ease}
+.gal figure:hover{transform:translateY(-4px)}
+.gal figure svg{transition:transform .5s ease}
+.gal figure:hover svg{transform:scale(1.05)}
+.btn:active{transform:translateY(1px) scale(.985)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #E06A3C;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ [data-rv]{opacity:1!important;transform:none!important;transition:none!important}
+ .gal figure,.gal figure svg,.btn{transition:none!important}
+}
+
+
+/* calc widget */
+.calc{margin-top:26px;background:#fff;border:1px solid #F1DFCF;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.calc-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.calc-hd b{display:block;font-size:19px}
+.calc-hd span{display:block;font-size:14px;color:#8A6650;margin-top:2px}
+.calc-badge{background:#FDE6DC;color:#E06A3C;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.calc-body{display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:18px;align-items:start}
+.calc-field label{display:block;font-size:13.5px;font-weight:700;color:#3A2418}
+.calc-field select{width:100%;margin-top:7px;padding:11px 13px;border:1.5px solid #F1DFCF;border-radius:9px;font-family:inherit;font-size:15px;background:#FFFDFA;color:#3A2418}
+.calc-field input[type=range]{width:100%;margin-top:14px;accent-color:#E06A3C;height:6px}
+.calc-scale{display:flex;justify-content:space-between;font-size:11.5px;color:#8A6650;margin-top:4px}
+.seg{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.seg-b{flex:1;min-width:96px;padding:10px 8px;border:1.5px solid #F1DFCF;background:#FFFDFA;border-radius:9px;font-family:inherit;font-size:14.5px;font-weight:600;color:#3A2418;cursor:pointer;transition:.15s}
+.seg-b:hover{border-color:#E06A3C}
+.seg-b.on{background:#E06A3C;border-color:#E06A3C;color:#fff}
+.chips{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid #F1DFCF;border-radius:999px;padding:7px 12px;font-size:13.5px;cursor:pointer;background:#FFFDFA}
+.chip input{accent-color:#E06A3C;width:16px;height:16px}
+.calc-out{background:#FFFDFA;border-radius:11px;padding:16px 18px;text-align:center}
+.calc-out>div>span{font-size:13px;color:#8A6650;display:block}
+.calc-out>div b{font-size:30px;line-height:1.2;display:block;margin:2px 0 4px}
+.calc-out>div b span{font-size:inherit;display:inline;color:inherit}
+.calc-out p{font-size:12.5px;color:#8A6650;margin-bottom:12px}
+.calc-out .btn{width:100%}
+@media(max-width:860px){.calc-body{grid-template-columns:1fr}.calc{padding:18px}}
+
 </style>
 </head>
 <body id="top">
@@ -312,6 +354,42 @@ footer .disc{margin-top:30px;border-top:1px solid rgba(255,255,255,.12);padding-
         <div class="price"><b class="num">3300</b>ج.م / شهر</div>
         <button class="btn ghost sm" data-prog="التمهيدي (4 – 5 سنين)">احجز زيارة</button>
       </article>
+    </div>
+        <div class="calc" id="calc">
+      <div class="calc-hd">
+        <div><b>احسب رسوم طفلك</b><span>اختار الفصل ونوع اليوم والإضافات، والرقم يتحدّث فورًا</span></div>
+        <span class="calc-badge">تقديري</span>
+      </div>
+      <div class="calc-body">
+        <div class="calc-field">
+          <label for="nAge">الفصل</label>
+          <select id="nAge">
+            <option value="3500">الرُضّع (6 – 18 شهر) — 3,500</option>
+            <option value="3200">الصغار (18 – 36 شهر) — 3,200</option>
+            <option value="3000" selected>الكبار (3 – 4 سنين) — 3,000</option>
+            <option value="3300">التمهيدي (4 – 5 سنين) — 3,300</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label>نوع اليوم</label>
+          <div class="seg" role="group" aria-label="نوع اليوم">
+            <button class="seg-b on" type="button" data-add="0">نص يوم</button>
+            <button class="seg-b" type="button" data-add="800">يوم كامل</button>
+          </div>
+        </div>
+        <div class="calc-field">
+          <label>إضافات</label>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" id="nBus" value="600"> مواصلات +600</label>
+            <label class="chip"><input type="checkbox" id="nFood" value="400"> وجبات +400</label>
+          </div>
+        </div>
+        <div class="calc-out">
+          <div><span>الرسوم الشهرية</span><b><span id="nTotal">3,000</span> ج.م</b></div>
+          <p>+ 300 ج.م رسوم تسجيل مرة واحدة</p>
+          <button class="btn" id="nBook" type="button">احجز زيارة</button>
+        </div>
+      </div>
     </div>
     <div class="extras">
       <div class="ex"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="7" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M16 10h3l3 3v4h-6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="19" r="2" fill="currentColor"/><circle cx="18" cy="19" r="2" fill="currentColor"/></svg><span>مواصلات داخل الحي <b>+600 ج.م / شهر</b></span></div>
@@ -505,6 +583,78 @@ footer .disc{margin-top:30px;border-top:1px solid rgba(255,255,255,.12);padding-
       setTimeout(function(){ document.querySelector('input[name="name"]').focus({preventScroll:true}); }, 500);
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sel = '.sec-hd,.hero .wrap>div,.hero .art,.trust .wrap>div,.sec .wrap>*,.progs>*,.ages>*,.offers>*,.svcs>*,.gal figure,.stp>*,.faq>details,.calc';
+  var els = [].slice.call(document.querySelectorAll(sel));
+  els.forEach(function(el,i){ el.setAttribute('data-rv',''); if(!RM){ el.style.transitionDelay = ((i%5)*55)+'ms'; } });
+  function show(el){ el.classList.add('in'); }
+  if (RM || !('IntersectionObserver' in window)) { els.forEach(show); }
+  else {
+    var io = new IntersectionObserver(function(en){
+      en.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -6% 0px',threshold:.06});
+    els.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ els.forEach(show); },2500);
+  }
+  // count-up
+  function count(el){
+    var raw = el.textContent.trim();
+    var m = raw.match(/^(\+?)([\d,]+(?:\.\d+)?)(.*)$/);
+    if(!m) return;
+    var pre=m[1], num=parseFloat(m[2].replace(/,/g,'')), suf=m[3], dec=(m[2].indexOf('.')>-1)?1:0;
+    if (RM || !num) { return; }
+    var t0=null, dur=1100;
+    function step(t){
+      if(!t0) t0=t;
+      var p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3);
+      var v=num*e;
+      el.textContent = pre + (dec? v.toFixed(1) : Math.round(v).toLocaleString('en-US')) + suf;
+      if(p<1) requestAnimationFrame(step); else el.textContent = pre + (dec? num.toFixed(1) : num.toLocaleString('en-US')) + suf;
+    }
+    el.textContent = pre+'0'+suf;
+    requestAnimationFrame(step);
+  }
+  var nums = [].slice.call(document.querySelectorAll('.trust b, .hero .mini b'));
+  if(!RM && 'IntersectionObserver' in window){
+    var io2 = new IntersectionObserver(function(en){
+      en.forEach(function(e){ if(e.isIntersecting){ count(e.target); io2.unobserve(e.target); } });
+    },{threshold:.6});
+    nums.forEach(function(n){ io2.observe(n); });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var age=document.getElementById('nAge'), tot=document.getElementById('nTotal'),
+      bus=document.getElementById('nBus'), food=document.getElementById('nFood'),
+      btn=document.getElementById('nBook'), segs=[].slice.call(document.querySelectorAll('.calc .seg-b'));
+  if(!age||!tot) return;
+  var dayAdd=0;
+  function money(n){ return n.toLocaleString('en-US'); }
+  function calc(){
+    var t=+age.value + dayAdd + (bus.checked?+bus.value:0) + (food.checked?+food.value:0);
+    tot.textContent=money(t);
+  }
+  segs.forEach(function(b){
+    b.addEventListener('click',function(){
+      segs.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); dayAdd=+b.getAttribute('data-add'); calc();
+    });
+  });
+  age.addEventListener('change',calc); bus.addEventListener('change',calc); food.addEventListener('change',calc);
+  btn.addEventListener('click',function(){
+    var sel=document.getElementById('progSel');
+    for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===age.options[age.selectedIndex].text.split(' —')[0]) sel.selectedIndex=i; }
+    document.getElementById('book').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){ document.querySelector('input[name=name]').focus({preventScroll:true}); },500);
+  });
+  calc();
 })();
 </script>
 </body>
